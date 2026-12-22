@@ -5,12 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#1E1726",
-        panel: "#2A2035",
-        paper: "#F7F1E6",
-        marigold: "#F2A93B",
-        teal: "#4FB6A6",
-        dim: "#A79BB0",
+        ink: "#14213D",
+        panel: "#EEF3FC",
+        paper: "#FFFFFF",
+        marigold: "#FFC933",
+        teal: "#1747A6",
+        dim: "#43506B",
       },
       fontFamily: {
         display: ["var(--font-display)"],

@@ -10,8 +10,8 @@
 }
 
 body {
-  background: #1e1726;
-  color: #f7f1e6;
+  background: #ffffff;
+  color: #14213d;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -28,18 +28,18 @@ body {
 
 /* foco visível pra teclado, sem depender do outline padrão do navegador */
 :focus-visible {
-  outline: 2px solid #f2a93b;
+  outline: 2px solid #ffc933;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #f2a93b;
-  color: #1e1726;
+  background: #ffc933;
+  color: #14213d;
 }
 
 textarea::placeholder,
 input::placeholder {
-  color: #7d7189;
+  color: #43506b;
 }
 
 /* barra de rolagem discreta no chat, sem sumir o conteúdo */
@@ -47,7 +47,7 @@ input::placeholder {
   width: 6px;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: #3a2f47;
+  background: #d5ddec;
   border-radius: 999px;
 }
 

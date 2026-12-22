@@ -104,18 +104,18 @@ export default function MentorPanel() {
   if (error && conversations.length === 0) {
     return (
       <main className="min-h-screen flex items-center justify-center px-5 text-center">
-        <p className="text-sm text-[#e08a8a]">{error}</p>
+        <p className="text-sm text-[#b42318]">{error}</p>
       </main>
     );
   }
 
   return (
     <main className="min-h-screen flex flex-col md:flex-row">
-      <aside className="md:w-72 border-b md:border-b-0 md:border-r border-[#3a2f47] p-5">
+      <aside className="md:w-72 border-b md:border-b-0 md:border-r border-[#9aa8c4] p-5">
         <p className="text-lg mb-1" style={{ fontFamily: "var(--font-display)" }}>
           {mentorName}
         </p>
-        <p className="text-xs text-dim mb-5">suas conversas</p>
+        <p className="text-xs text-[#43506b] mb-5">suas conversas</p>
         <div className="flex flex-col gap-2">
           {conversations.map((c) => (
             <button
@@ -123,25 +123,25 @@ export default function MentorPanel() {
               onClick={() => setSelected(c.match_id)}
               className={
                 selected === c.match_id
-                  ? "text-left rounded-xl p-3 bg-marigold/20 border border-marigold/40"
-                  : "text-left rounded-xl p-3 bg-panel border border-[#3a2f47] hover:border-marigold/40 transition-colors"
+                  ? "text-left rounded-xl p-3 bg-[#ffc933]/20 border border-marigold/40"
+                  : "text-left rounded-xl p-3 bg-white border border-[#9aa8c4] hover:border-marigold/40 transition-colors"
               }
             >
-              <p className="text-xs text-dim mb-1">
+              <p className="text-xs text-[#43506b] mb-1">
                 {c.human_requested ? "você já respondeu" : "IA respondendo"}
               </p>
               <p className="text-sm line-clamp-2">{c.moment_text}</p>
             </button>
           ))}
           {conversations.length === 0 && (
-            <p className="text-sm text-dim">nenhuma conversa ainda.</p>
+            <p className="text-sm text-[#43506b]">nenhuma conversa ainda.</p>
           )}
         </div>
       </aside>
 
       <section className="flex-1 flex flex-col">
         {!selected ? (
-          <div className="flex-1 flex items-center justify-center text-sm text-dim px-5 text-center">
+          <div className="flex-1 flex items-center justify-center text-sm text-[#43506b] px-5 text-center">
             escolhe uma conversa ao lado pra ver as mensagens
           </div>
         ) : (
@@ -152,8 +152,8 @@ export default function MentorPanel() {
                   key={m.id}
                   className={
                     m.sender === "mentor"
-                      ? "self-end max-w-[78%] bg-marigold text-ink rounded-2xl rounded-br-sm px-4 py-2.5 text-sm"
-                      : "self-start max-w-[78%] bg-panel border border-[#3a2f47] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm"
+                      ? "self-end max-w-[78%] bg-[#ffc933] text-ink rounded-2xl rounded-br-sm px-4 py-2.5 text-sm"
+                      : "self-start max-w-[78%] bg-white border border-[#9aa8c4] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm"
                   }
                 >
                   {m.content}
@@ -165,19 +165,19 @@ export default function MentorPanel() {
                 </div>
               ))}
             </div>
-            {error && <p className="px-5 pb-1 text-xs text-[#e08a8a]">{error}</p>}
-            <div className="px-5 py-4 border-t border-[#3a2f47] flex gap-2">
+            {error && <p className="px-5 pb-1 text-xs text-[#b42318]">{error}</p>}
+            <div className="px-5 py-4 border-t border-[#9aa8c4] flex gap-2">
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                 placeholder="responder de verdade..."
-                className="flex-1 bg-panel border border-[#3a2f47] rounded-full px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+                className="flex-1 bg-white border border-[#9aa8c4] rounded-full px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
               />
               <button
                 onClick={handleSend}
                 disabled={!input.trim()}
-                className="w-11 h-11 rounded-full bg-marigold text-ink flex items-center justify-center disabled:opacity-50 shrink-0"
+                className="w-11 h-11 rounded-full bg-[#ffc933] text-ink flex items-center justify-center disabled:opacity-50 shrink-0"
               >
                 →
               </button>
