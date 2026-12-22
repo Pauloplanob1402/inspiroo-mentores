@@ -18,8 +18,8 @@ const body = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "inspiroo.",
-  description: "Escreva o momento que você está vivendo. Encontre quem já passou por isso.",
+  title: "Quem já foi — fale com um brasileiro em Portugal",
+  description: "30 minutos por vídeo com um brasileiro da sua profissão que já mora em Portugal.",
 };
 
 export default function RootLayout({
