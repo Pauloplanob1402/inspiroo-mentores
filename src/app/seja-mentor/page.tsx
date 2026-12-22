@@ -85,10 +85,10 @@ export default function SejaMentor() {
           className="text-center text-3xl mb-2"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          já mora em Portugal?
+          conta como foi para você
         </p>
         <p className="text-center text-sm text-dim mb-8">
-          conte sua profissão, sua cidade e o que você pode explicar para quem quer ir. Antes de publicar, conferimos por videochamada, telefone português e comprovante visto na chamada, sem guardar cópia.
+          cidade, há quanto tempo está lá, o que faz hoje e o que queria que tivessem te contado antes de ir. Cadastro leve agora, conferência séria antes de publicar, sem guardar documento.
         </p>
 
         <div className="flex flex-col gap-4">
@@ -148,7 +148,7 @@ export default function SejaMentor() {
                 handleSubmit();
               }
             }}
-            placeholder="profissão, cidade em Portugal, há quanto tempo mora lá e o que você pode explicar"
+            placeholder="ex.: Braga, há 3 anos, trabalho com Uber. Posso falar de aluguel, trabalho e custo do mês. Queria que tivessem me contado..."
             maxLength={600}
             rows={4}
             className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors resize-none"
