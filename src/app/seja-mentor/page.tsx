@@ -66,7 +66,7 @@ export default function SejaMentor() {
             className="text-2xl mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            candidatura recebida.
+            cadastro recebido.
           </p>
           <p className="text-sm text-dim leading-relaxed">
             a gente dá uma olhada com carinho em cada candidatura antes de
@@ -85,11 +85,10 @@ export default function SejaMentor() {
           className="text-center text-3xl mb-2"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          seja mentor da tribo
+          já mora em Portugal?
         </p>
         <p className="text-center text-sm text-dim mb-8">
-          se você já passou pelo que outra pessoa está atravessando agora, e
-          topa compartilhar como fez — começa aqui.
+          conte sua profissão, sua cidade e o que você pode explicar para quem quer ir. Antes de publicar, conferimos por videochamada, telefone português e comprovante visto na chamada, sem guardar cópia.
         </p>
 
         <div className="flex flex-col gap-4">
@@ -149,7 +148,7 @@ export default function SejaMentor() {
                 handleSubmit();
               }
             }}
-            placeholder="conte, em poucas linhas, o problema concreto que você ajuda as pessoas a resolver"
+            placeholder="profissão, cidade em Portugal, há quanto tempo mora lá e o que você pode explicar"
             maxLength={600}
             rows={4}
             className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors resize-none"
