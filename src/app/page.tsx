@@ -22,14 +22,14 @@ export default function Home(){
    <p>Antes de publicar um perfil, vamos conferir:</p><ul className="mt-3 list-disc space-y-2 pl-6"><li>Videochamada ao vivo, com a pessoa em Portugal.</li><li>Telefone português, confirmado por código.</li><li>Comprovante recente de endereço, visto na chamada. Não guardamos cópia.</li><li>Profissão, por LinkedIn ou registro profissional, quando houver.</li></ul>
    <p className="mt-4">Cada perfil mostrará a cidade e o mês da conferência. Endereço, documento e telefone não aparecem.</p>
    <h2 className="mb-3 mt-10 text-2xl font-bold">Se algo der errado</h2><p>Se a pessoa faltar ou não for quem disse ser, a conversa não acontece e você não perde nada.</p></div></section>
-  <section id="pedido" className="bg-[#eef3fc] px-5 py-12"><div className="mx-auto max-w-[560px]"><h2 className="mb-5 text-2xl font-bold">Agora sim: falar com um morador real</h2>
+  <section id="pedido" className="bg-[#eef3fc] px-5 py-12"><div className="mx-auto max-w-[560px]"><h2 className="mb-5 text-2xl font-bold">Agora sim: falar com um morador real, aqui dentro</h2>
    {done?<p className="rounded-xl bg-white p-5 font-semibold">Pedido recebido. A gente entra em contato pelo e-mail informado. Você não pagou nada agora.</p>:<div className="space-y-4">
     <label className="block font-semibold">Nome<input className={input} value={nome} onChange={e=>setNome(e.target.value)} autoComplete="name"/></label>
     <label className="block font-semibold">E-mail<input className={input} type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>
     <label className="block font-semibold">Profissão<input className={input} value={profissao} onChange={e=>setProfissao(e.target.value)}/></label>
     <label className="block font-semibold">Para qual cidade quer ir?<input className={input} value={cidade} onChange={e=>setCidade(e.target.value)}/></label>
     <label className="block font-semibold">Qual é a sua maior dúvida?<textarea className={input} rows={3} value={duvida} onChange={e=>setDuvida(e.target.value)}/></label>
-    <label className="flex gap-3 text-sm"><input className="mt-1 h-5 w-5 shrink-0" type="checkbox" checked={consentimento} onChange={e=>setConsentimento(e.target.checked)}/>Aceito receber contato sobre esta conversa. Posso pedir para apagar meus dados.</label>
+    <label className="flex gap-3 text-sm"><input className="mt-1 h-5 w-5 shrink-0" type="checkbox" checked={consentimento} onChange={e=>setConsentimento(e.target.checked)}/>A conversa fica aqui no site. E-mail é só campainha de mensagem nova, sem expor número de ninguém. Aceito receber esse aviso. Posso pedir para apagar meus dados.</label>
     {error&&<p className="text-sm text-red-700">{error}</p>}
     <button onClick={enviar} disabled={!nome.trim()||!email.trim()||!profissao.trim()||!consentimento||loading} className="w-full rounded-xl bg-[#ffc933] px-6 py-5 text-lg font-extrabold shadow-lg disabled:opacity-50">{loading?"enviando...":"Quero conversar"}</button>
    </div>}</div></section></main>;
