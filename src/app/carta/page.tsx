@@ -37,19 +37,19 @@ function CartaContent() {
             &ldquo;{texto}&rdquo;
           </p>
           <p className="text-sm text-teal mb-1">{mentor}</p>
-          <p className="text-xs text-dim">via inspiroo.</p>
+          <p className="text-xs text-[#43506b]">via inspiroo.</p>
         </div>
 
         <button
           onClick={handleShare}
-          className="w-full mt-6 bg-marigold text-ink font-semibold rounded-2xl py-3.5 text-sm hover:opacity-90 transition-opacity"
+          className="w-full mt-6 bg-[#ffc933] text-ink font-semibold rounded-2xl py-3.5 text-sm hover:opacity-90 transition-opacity"
         >
           compartilhar esse conselho
         </button>
 
         <a
           href="/"
-          className="block mt-4 text-center text-xs text-dim hover:text-paper transition-colors"
+          className="block mt-4 text-center text-xs text-[#43506b] hover:text-[#14213d] transition-colors"
         >
           voltar pra inspiroo.
         </a>

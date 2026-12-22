@@ -11,7 +11,7 @@
 
 body {
   background: #ffffff;
-  color: #f7f1e6;
+  color: #ffffff;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -39,7 +39,7 @@ body {
 
 textarea::placeholder,
 input::placeholder {
-  color: #7d7189;
+  color: #43506b;
 }
 
 /* barra de rolagem discreta no chat, sem sumir o conteúdo */

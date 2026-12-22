@@ -105,7 +105,7 @@ export default function ChatPage() {
 
   return (
     <main className="min-h-screen flex flex-col">
-      <header className="px-4 sm:px-5 py-4 border-b border-[#3a2f47] flex items-center gap-3">
+      <header className="px-4 sm:px-5 py-4 border-b border-[#9aa8c4] flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-marigold to-teal shrink-0" />
         <div className="min-w-0">
           <p
@@ -114,7 +114,7 @@ export default function ChatPage() {
           >
             {mentorName}
           </p>
-          <p className="text-xs text-dim">
+          <p className="text-xs text-[#43506b]">
             {humanRequested
               ? "conversa passada pro mentor de verdade"
               : aiPersona
@@ -125,13 +125,13 @@ export default function ChatPage() {
       </header>
 
       {aiPersona && !humanRequested && (
-        <div className="mx-5 mt-4 rounded-2xl border border-marigold/30 bg-marigold/10 px-4 py-3 text-xs text-paper leading-relaxed">
+        <div className="mx-5 mt-4 rounded-2xl border border-marigold/30 bg-[#ffc933]/10 px-4 py-3 text-xs text-[#14213d] leading-relaxed">
           as primeiras respostas vêm da nossa inteligência, construída a
           partir do que {mentorName} já ensinou por aqui — quando quiser, é
           só pedir pra falar com ele(a) direto.
           <button
             onClick={handleRequestHuman}
-            className="block mt-2 text-marigold font-semibold hover:opacity-80"
+            className="block mt-2 text-[#1747a6] font-semibold hover:opacity-80"
           >
             falar com {mentorName} de verdade →
           </button>
@@ -144,8 +144,8 @@ export default function ChatPage() {
             <div
               className={
                 m.sender === "user"
-                  ? "max-w-[78%] ml-auto bg-marigold text-ink rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed"
-                  : "max-w-[78%] bg-panel border border-[#3a2f47] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm leading-relaxed"
+                  ? "max-w-[78%] ml-auto bg-[#ffc933] text-ink rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed"
+                  : "max-w-[78%] bg-white border border-[#9aa8c4] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm leading-relaxed"
               }
             >
               {m.content}
@@ -154,7 +154,7 @@ export default function ChatPage() {
               <a
                 href={`/carta?texto=${encodeURIComponent(m.content)}&mentor=${encodeURIComponent(mentorName)}`}
                 target="_blank"
-                className="block mt-1 text-[0.7rem] text-dim hover:text-marigold transition-colors"
+                className="block mt-1 text-[0.7rem] text-[#43506b] hover:text-[#1747a6] transition-colors"
               >
                 guardar esse conselho
               </a>
@@ -181,18 +181,18 @@ export default function ChatPage() {
         <p className="px-5 pb-1 text-xs text-[#e08a8a]">{error}</p>
       )}
 
-      <div className="px-5 py-4 border-t border-[#3a2f47] flex gap-2">
+      <div className="px-5 py-4 border-t border-[#9aa8c4] flex gap-2">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSend()}
           placeholder="escrever..."
-          className="flex-1 bg-panel border border-[#3a2f47] rounded-full px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+          className="flex-1 bg-white border border-[#9aa8c4] rounded-full px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
         />
         <button
           onClick={handleSend}
           disabled={!input.trim() || sending}
-          className="w-11 h-11 rounded-full bg-marigold text-ink flex items-center justify-center disabled:opacity-50 shrink-0"
+          className="w-11 h-11 rounded-full bg-[#ffc933] text-ink flex items-center justify-center disabled:opacity-50 shrink-0"
           aria-label="enviar"
         >
           →

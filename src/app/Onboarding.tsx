@@ -40,7 +40,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
           >
             {current.headline}
           </h1>
-          <p className="text-[0.95rem] text-dim leading-relaxed max-w-sm mx-auto">
+          <p className="text-[0.95rem] text-[#43506b] leading-relaxed max-w-sm mx-auto">
             {current.body}
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
               key={i}
               className={
                 i === step
-                  ? "h-1.5 w-6 rounded-full bg-marigold transition-all"
+                  ? "h-1.5 w-6 rounded-full bg-[#ffc933] transition-all"
                   : "h-1.5 w-1.5 rounded-full bg-[#3a2f47] transition-all"
               }
             />
@@ -62,7 +62,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
 
         <button
           onClick={() => (isLast ? onFinish() : setStep((s) => s + 1))}
-          className="w-full bg-marigold text-ink font-semibold rounded-2xl py-4 text-[0.95rem] transition-opacity hover:opacity-90"
+          className="w-full bg-[#ffc933] text-ink font-semibold rounded-2xl py-4 text-[0.95rem] transition-opacity hover:opacity-90"
         >
           {current.cta}
         </button>
@@ -70,7 +70,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
         {!isLast && (
           <button
             onClick={onFinish}
-            className="w-full mt-3 text-center text-xs text-dim hover:text-paper transition-colors"
+            className="w-full mt-3 text-center text-xs text-[#43506b] hover:text-[#14213d] transition-colors"
           >
             pular
           </button>

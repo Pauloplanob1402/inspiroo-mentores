@@ -67,13 +67,13 @@ export default function AdminPage() {
             onChange={(e) => setAdminKey(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && unlock()}
             placeholder="sua chave de admin"
-            className="w-full bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+            className="w-full bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
           />
           {error && <p className="mt-2 text-sm text-[#e08a8a]">{error}</p>}
           <button
             onClick={unlock}
             disabled={!adminKey || loading}
-            className="mt-3 w-full bg-marigold text-ink font-semibold rounded-xl py-3 text-sm disabled:opacity-50"
+            className="mt-3 w-full bg-[#ffc933] text-ink font-semibold rounded-xl py-3 text-sm disabled:opacity-50"
           >
             {loading ? "entrando..." : "entrar"}
           </button>
@@ -92,12 +92,12 @@ export default function AdminPage() {
         {error && <p className="mb-4 text-sm text-[#e08a8a]">{error}</p>}
 
         {apps.length === 0 && (
-          <p className="text-sm text-dim">nenhuma candidatura pendente agora.</p>
+          <p className="text-sm text-[#43506b]">nenhuma candidatura pendente agora.</p>
         )}
 
         <div className="flex flex-col gap-4">
           {apps.map((app) => (
-            <div key={app.id} className="rounded-2xl p-5 bg-panel border border-[#3a2f47]">
+            <div key={app.id} className="rounded-2xl p-5 bg-white border border-[#9aa8c4]">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-br from-marigold to-teal shrink-0">
                   {app.photo_url && (
@@ -107,22 +107,22 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <p className="font-semibold">{app.name}</p>
-                  <p className="text-xs text-dim">{app.category} · {app.contact}</p>
+                  <p className="text-xs text-[#43506b]">{app.category} · {app.contact}</p>
                 </div>
               </div>
-              <p className="text-sm text-dim leading-relaxed mb-4">{app.bio}</p>
+              <p className="text-sm text-[#43506b] leading-relaxed mb-4">{app.bio}</p>
               <div className="flex gap-2">
                 <button
                   onClick={() => review(app.id, "approve")}
                   disabled={busyId === app.id}
-                  className="flex-1 bg-marigold text-ink font-semibold rounded-xl py-2.5 text-sm disabled:opacity-50"
+                  className="flex-1 bg-[#ffc933] text-ink font-semibold rounded-xl py-2.5 text-sm disabled:opacity-50"
                 >
                   aprovar
                 </button>
                 <button
                   onClick={() => review(app.id, "reject")}
                   disabled={busyId === app.id}
-                  className="flex-1 bg-transparent border border-[#3a2f47] rounded-xl py-2.5 text-sm disabled:opacity-50"
+                  className="flex-1 bg-transparent border border-[#9aa8c4] rounded-xl py-2.5 text-sm disabled:opacity-50"
                 >
                   rejeitar
                 </button>
