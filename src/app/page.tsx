@@ -9,11 +9,11 @@ export default function Home(){
  return <main className="bg-white text-[#14213d]">
   <section className="bg-[#1747a6] px-5 py-14 text-white"><div className="mx-auto max-w-xl">
    <p className="mb-4 font-bold tracking-wide">QUEM JÁ FOI</p>
-   <h1 className="text-[clamp(2.2rem,8vw,3.4rem)] font-bold leading-[1.08]">Vai morar em Portugal? Fale antes com quem já foi.</h1>
-   <p className="mt-5 text-lg">30 minutos por vídeo com um brasileiro da sua profissão.</p>
-   <a href="#pedido" className="mt-7 block rounded-xl bg-[#ffc933] px-5 py-4 text-center text-lg font-bold text-[#14213d]">Quero conversar</a>
-   <p className="mt-3 text-sm">Você não paga nada agora.</p>
-   <p className="mt-5 text-sm">Já mora em Portugal? <a className="font-bold underline" href="/seja-mentor">Quero participar</a></p>
+   <h1 className="text-[clamp(2.2rem,8vw,3.4rem)] font-bold leading-[1.08]">Portugal não é difícil. Difícil é chegar sem saber o que ninguém conta.</h1>
+   <p className="mt-5 text-lg">Você pode pesquisar por meses. Ou falar 30 minutos com um brasileiro da sua profissão que já mora lá. Ele já errou, já pagou caro, já descobriu o atalho. E pode te contar antes de você embarcar.</p>
+   <a href="#pedido" className="mt-7 block rounded-xl bg-[#ffc933] px-5 py-4 text-center text-lg font-bold text-[#14213d]">Quero falar com quem já foi</a>
+   <p className="mt-3 text-sm">Sem pagar nada agora. Sem promessa de visto, emprego ou moradia.</p>
+   <p className="mt-5 text-sm">Já mora em Portugal? <a className="font-bold underline" href="/seja-mentor">Conta o que você aprendeu</a></p>
   </div></section>
   <section className="px-5 py-12"><div className="mx-auto max-w-xl"><h2 className="mb-4 text-2xl font-bold">Com quem você poderia falar</h2>
    {exemplos.map(([t,x])=><div key={t} className="border-b border-[#d5ddec] py-4"><b>{t}</b> <small className="rounded bg-[#eef3fc] px-2 py-0.5">exemplo</small><br/>{x}</div>)}
