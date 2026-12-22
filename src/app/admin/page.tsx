@@ -67,9 +67,9 @@ export default function AdminPage() {
             onChange={(e) => setAdminKey(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && unlock()}
             placeholder="sua chave de admin"
-            className="w-full bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+            className="w-full bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
           />
-          {error && <p className="mt-2 text-sm text-[#e08a8a]">{error}</p>}
+          {error && <p className="mt-2 text-sm text-[#b42318]">{error}</p>}
           <button
             onClick={unlock}
             disabled={!adminKey || loading}
@@ -89,7 +89,7 @@ export default function AdminPage() {
           candidaturas pendentes ({apps.length})
         </p>
 
-        {error && <p className="mb-4 text-sm text-[#e08a8a]">{error}</p>}
+        {error && <p className="mb-4 text-sm text-[#b42318]">{error}</p>}
 
         {apps.length === 0 && (
           <p className="text-sm text-[#43506b]">nenhuma candidatura pendente agora.</p>

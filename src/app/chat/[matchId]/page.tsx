@@ -178,7 +178,7 @@ export default function ChatPage() {
       </div>
 
       {error && (
-        <p className="px-5 pb-1 text-xs text-[#e08a8a]">{error}</p>
+        <p className="px-5 pb-1 text-xs text-[#b42318]">{error}</p>
       )}
 
       <div className="px-5 py-4 border-t border-[#9aa8c4] flex gap-2">
@@ -187,7 +187,7 @@ export default function ChatPage() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSend()}
           placeholder="escrever..."
-          className="flex-1 bg-white border border-[#9aa8c4] rounded-full px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+          className="flex-1 bg-white border border-[#9aa8c4] rounded-full px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
         />
         <button
           onClick={handleSend}

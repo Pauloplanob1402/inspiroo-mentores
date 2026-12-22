@@ -162,7 +162,7 @@ export default function SejaMentor() {
             className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
           />
 
-          {error && <p className="text-sm text-[#e08a8a]">{error}</p>}
+          {error && <p className="text-sm text-[#b42318]">{error}</p>}
 
           <button
             onClick={handleSubmit}

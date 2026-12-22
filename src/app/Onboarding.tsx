@@ -54,7 +54,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
               className={
                 i === step
                   ? "h-1.5 w-6 rounded-full bg-[#ffc933] transition-all"
-                  : "h-1.5 w-1.5 rounded-full bg-[#3a2f47] transition-all"
+                  : "h-1.5 w-1.5 rounded-full bg-[#d5ddec] transition-all"
               }
             />
           ))}
