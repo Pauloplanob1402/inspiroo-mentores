@@ -9,13 +9,13 @@ export default function Home(){
  return <main className="bg-white text-[#14213d]">
   <section className="bg-[#1747a6] px-5 py-12 text-white"><div className="mx-auto max-w-[560px]">
    <p className="mb-4 font-bold tracking-wide">QUEM JÁ FOI</p>
-   <h1 className="text-[clamp(2.1rem,8vw,3.2rem)] font-bold leading-[1.08]">Portugal não é difícil. Difícil é chegar sem saber o que ninguém conta.</h1>
-   <p className="mt-4 text-lg leading-relaxed">30 minutos com um brasileiro da sua profissão que já mora lá.</p>
-   <a href="#pedido" className="mt-6 block rounded-full bg-[#ffc933] px-6 py-4 text-center text-lg font-extrabold text-[#14213d] shadow-[0_10px_24px_rgba(0,0,0,0.22)]">Quero falar com quem já foi</a>
+   <h1 className="text-[clamp(2.1rem,8vw,3.2rem)] font-bold leading-[1.08]">Sua vida em Portugal, contada por quem já vive lá.</h1>
+   <p className="mt-4 text-lg leading-relaxed">Escolha a cidade. Imagine a rotina. Fale com um brasileiro real antes de embarcar.</p>
+   <a href="#pedido" className="mt-6 block rounded-full bg-[#ffc933] px-6 py-4 text-center text-lg font-extrabold text-[#14213d] shadow-[0_10px_24px_rgba(0,0,0,0.22)]">Começar meu sonho</a>
    <p className="mt-3 text-sm">Sem pagar nada agora.</p>
    <p className="mt-5 text-sm">Já mora em Portugal? <a className="font-bold underline" href="/seja-mentor">Conta o que você aprendeu</a></p>
   </div></section>
-  <section className="px-5 py-10"><div className="mx-auto max-w-[560px] rounded-2xl bg-[#eef3fc] p-5"><p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#0f766e]">Pergunta de hoje · 1 minuto</p><h2 className="mt-3 text-2xl font-extrabold leading-tight">Quanto custa viver em Braga sem passar aperto?</h2><p className="mt-3 leading-relaxed">Uma pergunta por dia. Um minuto. Amanhã tem outra.</p><a href="#pedido" className="mt-5 block rounded-full bg-[#1747a6] px-5 py-4 text-center font-extrabold text-white">Ver o que quem já foi conta</a><p className="mt-3 text-center text-sm">Volte amanhã cedo. Sem spam, sem gritaria.</p></div></section><section className="px-5 py-12"><div className="mx-auto max-w-[560px]"><h2 className="mb-4 text-2xl font-bold">Com quem você poderia falar</h2>
+  <section className="px-5 py-10"><div className="mx-auto max-w-[560px] rounded-2xl bg-[#eef3fc] p-5"><p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#0f766e]">Pergunta de hoje · 1 minuto</p><h2 className="mt-3 text-2xl font-extrabold leading-tight">Quanto custa viver em Braga sem passar aperto?</h2><p className="mt-3 leading-relaxed">Uma pergunta por dia. Um minuto. Amanhã tem outra.</p><a href="#pedido" className="mt-5 block rounded-full bg-[#1747a6] px-5 py-4 text-center font-extrabold text-white">Falar com um morador real</a><p className="mt-3 text-center text-sm">Volte amanhã cedo. Sem spam, sem gritaria.</p></div></section><section className="px-5 py-12"><div className="mx-auto max-w-[560px]"><h2 className="mb-4 text-2xl font-bold">Com quem você poderia falar</h2>
    {exemplos.map(([t,x])=><div key={t} className="border-b border-[#d5ddec] py-4"><b>{t}</b> <small className="rounded bg-[#eef3fc] px-2 py-0.5">exemplo</small><br/>{x}</div>)}
    <p className="mt-4 text-sm">É a experiência de quem vive lá. Não é assessoria de imigração nem promessa de visto, emprego ou moradia.</p></div></section>
   <section className="px-5 py-12"><div className="mx-auto max-w-[560px]"><h2 className="mb-4 text-2xl font-bold">Como saber que a pessoa mora lá</h2>
