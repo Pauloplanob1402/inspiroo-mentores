@@ -68,7 +68,7 @@ export default function SejaMentor() {
           >
             cadastro recebido.
           </p>
-          <p className="text-sm text-dim leading-relaxed">
+          <p className="text-sm text-[#43506b] leading-relaxed">
             a gente dá uma olhada com carinho em cada candidatura antes de
             colocar no ar. se fizer sentido, entramos em contato por{" "}
             {contact}.
@@ -79,7 +79,7 @@ export default function SejaMentor() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-5 py-14">
+    <main className="min-h-screen bg-white px-5 py-14 text-[#14213d] flex items-center justify-center">
       <div className="w-full max-w-md">
         <p
           className="text-center text-3xl mb-2"
@@ -87,13 +87,13 @@ export default function SejaMentor() {
         >
           conta como foi para você
         </p>
-        <p className="text-center text-sm text-dim mb-8">
+        <p className="text-center text-sm text-[#43506b] mb-8">
           cidade, há quanto tempo está lá, o que faz hoje e o que queria que tivessem te contado antes de ir. Cadastro leve agora, conferência séria antes de publicar, sem guardar documento.
         </p>
 
         <div className="flex flex-col gap-4">
           <label className="flex items-center gap-4 cursor-pointer">
-            <div className="w-16 h-16 rounded-full bg-panel border border-[#3a2f47] flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-16 h-16 rounded-full bg-white border border-[#9aa8c4] flex items-center justify-center overflow-hidden shrink-0">
               {photoPreview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -102,12 +102,12 @@ export default function SejaMentor() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-xs text-dim text-center px-1">
+                <span className="text-xs text-[#43506b] text-center px-1">
                   sua foto
                 </span>
               )}
             </div>
-            <span className="text-xs text-marigold underline underline-offset-2">
+            <span className="text-xs text-[#1747a6] font-bold underline underline-offset-2">
               escolher foto (opcional por enquanto)
             </span>
             <input
@@ -123,13 +123,13 @@ export default function SejaMentor() {
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             placeholder="seu nome"
-            className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
           />
 
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors text-paper"
+            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors text-[#14213d]"
           >
             <option value="">área principal</option>
             {CATEGORIES.map((c) => (
@@ -151,7 +151,7 @@ export default function SejaMentor() {
             placeholder="ex.: Braga, há 3 anos, trabalho com Uber. Posso falar de aluguel, trabalho e custo do mês. Queria que tivessem me contado..."
             maxLength={600}
             rows={4}
-            className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors resize-none"
+            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors resize-none"
           />
 
           <input
@@ -159,7 +159,7 @@ export default function SejaMentor() {
             onChange={(e) => setContact(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             placeholder="seu e-mail ou whatsapp, pra gente te avisar"
-            className="bg-panel border border-[#3a2f47] rounded-xl px-4 py-3 text-sm outline-none focus:border-marigold transition-colors"
+            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
           />
 
           {error && <p className="text-sm text-[#e08a8a]">{error}</p>}
@@ -169,7 +169,7 @@ export default function SejaMentor() {
             disabled={
               !name.trim() || !bio.trim() || !category || !contact.trim() || loading
             }
-            className="bg-marigold text-ink font-semibold rounded-xl py-3.5 text-sm disabled:opacity-50 hover:opacity-90 transition-opacity"
+            className="bg-[#ffc933] text-[#14213d] font-semibold rounded-xl py-3.5 text-sm disabled:opacity-50 hover:opacity-90 transition-opacity"
           >
             {loading ? "enviando..." : "enviar candidatura"}
           </button>

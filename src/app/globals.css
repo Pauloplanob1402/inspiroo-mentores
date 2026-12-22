@@ -10,7 +10,7 @@
 }
 
 body {
-  background: #1e1726;
+  background: #ffffff;
   color: #f7f1e6;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -28,13 +28,13 @@ body {
 
 /* foco visível pra teclado, sem depender do outline padrão do navegador */
 :focus-visible {
-  outline: 2px solid #f2a93b;
+  outline: 2px solid #ffc933;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #f2a93b;
-  color: #1e1726;
+  background: #ffc933;
+  color: #ffffff;
 }
 
 textarea::placeholder,
@@ -47,7 +47,7 @@ input::placeholder {
   width: 6px;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: #3a2f47;
+  background: #d5ddec;
   border-radius: 999px;
 }
 
