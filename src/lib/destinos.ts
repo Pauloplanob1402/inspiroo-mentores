@@ -1,0 +1,1 @@
+export const destinosPais=[{slug:'portugal',nome:'Portugal'},{slug:'espanha',nome:'Espanha'},{slug:'tailandia',nome:'Tailândia'},{slug:'estados-unidos',nome:'Estados Unidos'},{slug:'canada',nome:'Canadá'},{slug:'mexico',nome:'México'},{slug:'inglaterra',nome:'Inglaterra'},{slug:'italia',nome:'Itália'},{slug:'china',nome:'China'},{slug:'japao',nome:'Japão'}];
