@@ -79,104 +79,88 @@ export default function SejaMentor() {
   }
 
   return (
-    <main className="min-h-screen bg-[#eef3fc] px-5 py-10 text-[#14213d]">
-      <div className="mx-auto w-full max-w-md">
-        <a href="/" className="mb-6 block"><img src="/logo-visto.svg" alt="visto.dev.br" className="w-[200px] max-w-[70vw]" /></a>
-        <a href="/" className="mb-4 inline-block font-bold text-[#1747a6] underline">← Voltar para a página inicial</a>
-        <p
-          className="text-center text-3xl mb-2"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          conta como foi para você
-        </p>
-        <p className="text-center text-sm text-[#43506b] mb-8">
-          cidade, há quanto tempo está lá, o que faz hoje e o que queria que tivessem te contado antes de ir. Cadastro leve agora, conferência séria antes de publicar, sem guardar documento.
-        </p>
-
-        <div className="flex flex-col gap-4">
-          <label className="flex items-center gap-4 cursor-pointer">
-            <div className="w-16 h-16 rounded-full bg-white border border-[#9aa8c4] flex items-center justify-center overflow-hidden shrink-0">
-              {photoPreview ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={photoPreview}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-xs text-[#43506b] text-center px-1">
-                  sua foto
-                </span>
-              )}
-            </div>
-            <span className="text-xs text-[#1747a6] font-bold underline underline-offset-2">
-              escolher foto (opcional por enquanto)
-            </span>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => handlePhoto(e.target.files?.[0] ?? null)}
-            />
-          </label>
-
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-            placeholder="seu nome"
-            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
-          />
-
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors text-[#14213d]"
-          >
-            <option value="">área principal</option>
-            {CATEGORIES.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-
-          <textarea
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                handleSubmit();
-              }
-            }}
-            placeholder="ex.: Braga, há 3 anos, trabalho com Uber. Posso falar de aluguel, trabalho e custo do mês. Queria que tivessem me contado..."
-            maxLength={600}
-            rows={4}
-            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors resize-none"
-          />
-
-          <input
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-            placeholder="seu e-mail ou whatsapp, pra gente te avisar"
-            className="bg-white border border-[#9aa8c4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#1747a6] transition-colors"
-          />
-
-          {error && <p className="text-sm text-[#b42318]">{error}</p>}
-
-          <button
-            onClick={handleSubmit}
-            disabled={
-              !name.trim() || !bio.trim() || !category || !contact.trim() || loading
-            }
-            className="bg-[#ffc933] text-[#14213d] font-semibold rounded-xl py-3.5 text-sm disabled:opacity-50 hover:opacity-90 transition-opacity"
-          >
-            {loading ? "enviando..." : "enviar candidatura"}
-          </button>
+    <main className="min-h-screen bg-[#eef3fc] text-[#14213d]">
+      <section className="bg-[#14213d] px-5 pb-24 pt-8 text-white">
+        <div className="mx-auto w-full max-w-md">
+          <div className="mb-8 flex items-center justify-between gap-4">
+            <a href="/" aria-label="visto.dev.br, página inicial">
+              <img src="/logo-visto.svg" alt="visto.dev.br" className="w-[170px] max-w-[55vw] rounded-xl bg-white px-3 py-2" />
+            </a>
+            <a href="/" className="shrink-0 rounded-full border border-white/40 px-4 py-2 text-sm font-bold">← voltar</a>
+          </div>
+          <p className="mb-3 inline-block rounded-full bg-[#ffc933] px-3 py-1 text-xs font-black uppercase tracking-wide text-[#14213d]">quem já foi orienta quem ainda vai</p>
+          <h1 className="text-4xl font-black leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+            Você já foi.<br />Agora guia quem ainda vai.
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-white/85">
+            Conta em 1 minuto onde você está, o que faz hoje e o que queria que tivessem te contado antes de ir. Sua experiência pode encurtar o caminho de outro brasileiro.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+            <span className="rounded-full bg-white/10 px-3 py-2">✓ cadastro leve</span>
+            <span className="rounded-full bg-white/10 px-3 py-2">✓ sem documento</span>
+            <span className="rounded-full bg-white/10 px-3 py-2">✓ nada publica sem conferência</span>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="px-4 pb-12">
+        <div className="-mt-16 mx-auto w-full max-w-md rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(20,33,61,0.18)] sm:p-7">
+          <p className="text-xl font-black">Conta como foi para você</p>
+          <p className="mb-6 mt-1 text-sm leading-relaxed text-[#43506b]">Poucos campos, do seu jeito. A gente confere com carinho antes de publicar.</p>
+
+          <div className="flex flex-col gap-5">
+            <label className="flex cursor-pointer items-center gap-4 rounded-2xl border-2 border-dashed border-[#b9c6e2] bg-[#eef3fc] p-4 transition hover:border-[#1747a6]">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-center text-xs font-bold text-[#43506b] shadow-sm">
+                {photoPreview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photoPreview} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="px-2">sua foto</span>
+                )}
+              </div>
+              <span>
+                <span className="block font-black text-[#1747a6]">Escolher uma foto</span>
+                <span className="mt-1 block text-sm text-[#43506b]">Foto real ajuda quem ainda vai a confiar. Opcional por enquanto.</span>
+              </span>
+              <input type="file" accept="image/*" className="hidden" onChange={(e) => handlePhoto(e.target.files?.[0] ?? null)} />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-black">Seu nome</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSubmit()} placeholder="Como você quer aparecer" autoComplete="name" className="w-full rounded-2xl border border-[#b9c6e2] bg-white px-4 py-4 text-base outline-none transition focus:border-[#1747a6] focus:ring-4 focus:ring-[#1747a6]/10" />
+            </label>
+
+            <div>
+              <p className="mb-2 text-sm font-black">Sobre o que você pode orientar?</p>
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((c) => (
+                  <button key={c.value} type="button" onClick={() => setCategory(c.value)} aria-pressed={category === c.value} className={category === c.value ? "rounded-full bg-[#1747a6] px-4 py-3 text-sm font-black text-white shadow-md" : "rounded-full border border-[#b9c6e2] bg-white px-4 py-3 text-sm font-bold text-[#14213d] transition hover:border-[#1747a6]"}>
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-black">Sua história em poucas linhas</span>
+              <textarea value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Ex.: Braga, há 3 anos, trabalho com Uber. Posso falar de aluguel, trabalho e custo do mês. Queria que tivessem me contado..." maxLength={600} rows={5} className="w-full resize-none rounded-2xl border border-[#b9c6e2] bg-white px-4 py-4 text-base leading-relaxed outline-none transition focus:border-[#1747a6] focus:ring-4 focus:ring-[#1747a6]/10" />
+              <span className="mt-1 block text-right text-xs text-[#43506b]">{bio.length}/600</span>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-black">E-mail ou WhatsApp</span>
+              <input value={contact} onChange={(e) => setContact(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSubmit()} placeholder="Só pra gente te avisar, nunca público" autoComplete="email" className="w-full rounded-2xl border border-[#b9c6e2] bg-white px-4 py-4 text-base outline-none transition focus:border-[#1747a6] focus:ring-4 focus:ring-[#1747a6]/10" />
+            </label>
+
+            {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-[#b42318]">{error}</p>}
+
+            <button onClick={handleSubmit} disabled={!name.trim() || !bio.trim() || !category || !contact.trim() || loading} className="w-full rounded-2xl bg-[#e94f1d] px-5 py-4 text-base font-black text-white shadow-[0_12px_28px_rgba(233,79,29,0.32)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:bg-[#ffc933] disabled:text-[#14213d] disabled:shadow-none disabled:opacity-70">
+              {loading ? "enviando..." : "Quero orientar quem ainda vai →"}
+            </button>
+            <p className="text-center text-xs leading-relaxed text-[#43506b]">Sem pagar nada agora. Seu contato não fica público e nada é publicado sem conferência.</p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
