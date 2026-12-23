@@ -79,8 +79,10 @@ export default function SejaMentor() {
   }
 
   return (
-    <main className="min-h-screen bg-white px-5 py-14 text-[#14213d] flex items-center justify-center">
-      <div className="w-full max-w-md">
+    <main className="min-h-screen bg-[#eef3fc] px-5 py-10 text-[#14213d]">
+      <div className="mx-auto w-full max-w-md">
+        <a href="/" className="mb-6 block"><img src="/logo-visto.svg" alt="visto.dev.br" className="w-[200px] max-w-[70vw]" /></a>
+        <a href="/" className="mb-4 inline-block font-bold text-[#1747a6] underline">← Voltar para a página inicial</a>
         <p
           className="text-center text-3xl mb-2"
           style={{ fontFamily: "var(--font-display)" }}
