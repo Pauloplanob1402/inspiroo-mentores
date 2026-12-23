@@ -18,8 +18,9 @@ const body = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Quem já foi — fale com um brasileiro em Portugal",
-  description: "30 minutos por vídeo com um brasileiro da sua profissão que já mora em Portugal.",
+  title: "visto.dev.br — quem já foi orienta quem ainda vai",
+  description: "Sua vida lá fora, contada por quem já vive lá. Fale com um brasileiro real antes de embarcar.",
+  icons: { icon: "/icon-visto.svg" },
 };
 
 export default function RootLayout({
