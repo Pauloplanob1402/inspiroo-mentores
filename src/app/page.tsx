@@ -12,6 +12,11 @@ const perguntas = [
   ["Estados Unidos", "Quanto tempo levou para se sentir em casa?"],
 ];
 
+import { destinosPais } from "@/lib/destinos";
+const cidadesSonho=[{cidade:"Londres",pais:"Inglaterra",lat:51.5074,lon:-0.1278,aeroporto:"Heathrow (LHR)",lingua:"inglês"},{cidade:"Nova York",pais:"Estados Unidos",lat:40.7128,lon:-74.006,aeroporto:"JFK (JFK)",lingua:"inglês"},{cidade:"Paris",pais:"França",lat:48.8566,lon:2.3522,aeroporto:"Charles de Gaulle (CDG)",lingua:"francês"},{cidade:"Tóquio",pais:"Japão",lat:35.6762,lon:139.6503,aeroporto:"Haneda (HND)",lingua:"japonês"},{cidade:"Madri",pais:"Espanha",lat:40.4168,lon:-3.7038,aeroporto:"Barajas (MAD)",lingua:"espanhol"},{cidade:"Singapura",pais:"Singapura",lat:1.3521,lon:103.8198,aeroporto:"Changi (SIN)",lingua:"inglês"},{cidade:"Roma",pais:"Itália",lat:41.9028,lon:12.4964,aeroporto:"Fiumicino (FCO)",lingua:"italiano"},{cidade:"Dubai",pais:"Emirados Árabes",lat:25.2048,lon:55.2708,aeroporto:"Dubai (DXB)",lingua:"árabe e inglês"},{cidade:"Berlim",pais:"Alemanha",lat:52.52,lon:13.405,aeroporto:"Berlim (BER)",lingua:"alemão"},{cidade:"Barcelona",pais:"Espanha",lat:41.3874,lon:2.1686,aeroporto:"El Prat (BCN)",lingua:"espanhol e catalão"},{cidade:"Lisboa",pais:"Portugal",lat:38.7223,lon:-9.1393,aeroporto:"Lisboa (LIS)",lingua:"português"},{cidade:"Miami",pais:"Estados Unidos",lat:25.7617,lon:-80.1918,aeroporto:"Miami (MIA)",lingua:"inglês e espanhol"}];
+function distanciaKm(a:{lat:number,lon:number},b:{lat:number,lon:number}){const r=(g:number)=>g*Math.PI/180;const x=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lon-a.lon)/2)**2;return Math.round(2*6371*Math.asin(Math.sqrt(x))/10)*10;}
+const perguntasDoDia=["Quanto custa viver em {cidade} sem passar aperto?","Como é alugar casa em {cidade} chegando do Brasil?","O que muda no trabalho de quem chega em {cidade}?","Como funciona a saúde para quem mora em {cidade}?","Qual foi o maior susto de quem chegou em {cidade}?","O que quem mora em {cidade} queria ter ouvido antes de vir?","Como é a rotina de um brasileiro em {cidade}?"];
+
 const exemplos = [
   ["Eletricista em Braga", "Como foi achar trabalho e alugar casa."],
   ["Enfermeira no Porto", "Quanto tempo levou para exercer a profissão."],
@@ -26,6 +31,11 @@ export default function Home() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [perguntaEscolhida, setPerguntaEscolhida] = useState("");
+  const [cidadeSonho, setCidadeSonho] = useState("Lisboa");
+  const [origem, setOrigem] = useState(origens[0]);
+  const sonho = cidadesSonho.find((d) => d.cidade === cidadeSonho) || cidadesSonho[10];
+  const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0).getTime())/86400000);
+  const perguntaHoje = perguntasDoDia[diaDoAno % perguntasDoDia.length].replace("{cidade}", sonho.cidade);
   const pergunta = perguntas[new Date().getDate() % perguntas.length];
   const portugal = destinosPais.find((d) => d.slug === "portugal");
   const eua = destinosPais.find((d) => d.slug === "estados-unidos");
@@ -152,6 +162,35 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+
+      <section className="px-5 py-6">
+        <div className="mx-auto max-w-[980px] rounded-3xl bg-white p-6 shadow-sm md:p-8">
+          <h2 className="text-2xl font-extrabold">Onde você se imagina acordando?</h2>
+          <p className="mt-2">Toque numa cidade. Sonhe um pouco. Depois fale com quem já mora lá.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {cidadesSonho.map((d) => (
+              <button key={d.cidade} onClick={() => setCidadeSonho(d.cidade)} className={`min-h-[44px] rounded-full border border-[#1747a6] px-4 py-2 font-bold ${sonho.cidade===d.cidade ? "bg-[#1747a6] text-white" : "text-[#1747a6]"}`}>{d.cidade}</button>
+            ))}
+          </div>
+          <p className="mt-6 font-bold">E você sairia de onde?</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {origens.map((o) => (
+              <button key={o.cidade} onClick={() => setOrigem(o)} className={`min-h-[44px] rounded-full border border-[#1747a6] px-4 py-2 font-bold ${origem.cidade===o.cidade ? "bg-[#1747a6] text-white" : "text-[#1747a6]"}`}>{o.cidade}</button>
+            ))}
+          </div>
+          <div className="mt-5 rounded-2xl bg-[#eef3fc] p-5">
+            <p className="font-extrabold">{origem.cidade} → {sonho.cidade}, {sonho.pais}</p>
+            <p className="mt-2">Distância em linha reta: cerca de {distanciaKm(origem, sonho).toLocaleString("pt-BR")} km. Embarque: {origem.aeroporto}. Desembarque: {sonho.aeroporto}. Língua: {sonho.lingua}.</p>
+            <p className="mt-2 text-sm">A conexão muda conforme a data e a companhia, por isso não prometemos uma aqui. Distância calculada aqui, sem chute.</p>
+            <p className="mt-4 font-semibold">{sonho.pais === "Portugal" ? "Portugal é a porta aberta primeiro. Fale com quem já mora lá." : sonho.pais === "Estados Unidos" ? "Estados Unidos está na lista de espera. Deixe seu nome e avisamos quando abrir." : `Sonhe com ${sonho.cidade}. Para conversar agora, comece por Portugal, aberto primeiro, ou entre na lista dos Estados Unidos.`}</p>
+            <button onClick={() => { setDestino(sonho.pais === "Estados Unidos" ? "Estados Unidos" : "Portugal"); setPerguntaEscolhida(perguntaHoje); document.getElementById("pedido")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-4 min-h-[44px] rounded-full bg-[#ffc933] px-6 py-3 font-extrabold shadow">Perguntar agora</button>
+          </div>
+          <p className="mt-6 text-sm font-extrabold uppercase tracking-[0.16em] text-[#1747a6]">Pergunta de hoje · 1 minuto</p>
+          <h3 className="mt-2 text-xl font-extrabold">{perguntaHoje}</h3>
+          <p className="mt-2">Uma pergunta por dia. Um minuto. Amanhã tem outra.</p>
         </div>
       </section>
 
