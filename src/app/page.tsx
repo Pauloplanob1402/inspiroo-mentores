@@ -5,10 +5,11 @@ import { callFunction } from "@/lib/api";
 import { destinosPais } from "@/lib/destinos";
 
 const perguntas = [
-  "O que quem mora lá queria ter ouvido antes de ir?",
-  "Quanto custa viver lá sem passar aperto?",
-  "Como é alugar casa chegando do Brasil?",
-  "Qual foi o maior susto de quem chegou?",
+  ["Portugal", "Quanto custa viver em Lisboa sem passar aperto?"],
+  ["Portugal", "Como é alugar casa chegando do Brasil?"],
+  ["Estados Unidos", "O que você queria ter ouvido antes de ir?"],
+  ["Portugal", "Qual foi o maior susto de quem chegou?"],
+  ["Estados Unidos", "Quanto tempo levou para se sentir em casa?"],
 ];
 
 const exemplos = [
@@ -24,6 +25,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [perguntaEscolhida, setPerguntaEscolhida] = useState("");
   const pergunta = perguntas[new Date().getDate() % perguntas.length];
   const portugal = destinosPais.find((d) => d.slug === "portugal");
   const eua = destinosPais.find((d) => d.slug === "estados-unidos");
@@ -35,7 +37,7 @@ export default function Home() {
     try {
       await callFunction("apply-mentor", {
         name: nome.trim(),
-        bio: `[QUERO IR] Interesse registrado na página inicial do Travecia. Destino: ${destino}.`,
+        bio: `[QUERO IR] Destino: ${destino}.${perguntaEscolhida ? ` Pergunta: ${perguntaEscolhida}` : ""}`,
         category: "exterior",
         contact: contato.trim(),
       });
@@ -63,26 +65,25 @@ export default function Home() {
             className="mb-6 mt-5 h-[180px] w-full rounded-[28px] object-cover shadow md:h-[340px]"
           />
           <h1 className="max-w-[860px] text-[clamp(2.2rem,8vw,4.2rem)] font-extrabold leading-[1.02]">
-            Ninguém atravessa <span className="text-[#e94f1d]">sozinho</span>.
+            Fale com quem já mora <span className="text-[#e94f1d]">em Portugal</span>.
           </h1>
           <p className="mt-4 max-w-[740px] text-lg leading-relaxed md:text-xl">
-            Como os hebreus no deserto, grande parte das pessoas está buscando sua Canaã
-            terrena. Aqui, quem já foi orienta quem ainda vai, com nome, rosto e história
-            verdadeira.
+            Antes de decidir, converse com um brasileiro que já vive lá. Custo, casa,
+            trabalho e o que ninguém conta, em uma conversa só.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="#pedido"
               className="rounded-full bg-[#ffc933] px-8 py-4 text-lg font-extrabold shadow"
             >
-              Quero atravessar acompanhado
+              Perguntar agora
             </a>
-            <span className="font-bold">Olhe sem cadastro. Sem pagar nada agora.</span>
+            <span className="font-bold">Sem cadastro para olhar. Sem pagar nada agora.</span>
           </div>
           <p className="mt-4 text-base">
             Já mora fora?{" "}
             <a className="font-bold text-[#1747a6] underline" href="/seja-mentor">
-              Oriente hoje, atravesse de novo amanhã
+              Ajude quem vem. Pergunte quando for a sua vez
             </a>
             .
           </p>
@@ -94,12 +95,11 @@ export default function Home() {
               )}
               <div className="p-6">
                 <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#e94f1d]">
-                  A porta
+                  Aberto primeiro
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold">Portugal</h2>
                 <p className="mt-2 leading-relaxed">
-                  Começamos por aqui, formando os primeiros orientadores reais, conferidos
-                  um a um.
+                  Brasileiros que já vivem lá, conferidos um a um. Veja e pergunte.
                 </p>
                 <p className="mt-4 font-extrabold text-[#1747a6]">Ver Portugal →</p>
               </div>
@@ -117,12 +117,11 @@ export default function Home() {
               )}
               <div className="p-6">
                 <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#1747a6]">
-                  O próximo desejo
+                  Lista de espera
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold">Estados Unidos</h2>
                 <p className="mt-2 leading-relaxed">
-                  Quem orienta em Portugal hoje pode querer atravessar para cá amanhã.
-                  Entre na lista de espera.
+                  Deixe seu nome e avisamos quando abrir. Quem ajuda em Portugal também pode perguntar aqui.
                 </p>
                 <p className="mt-4 font-extrabold text-[#1747a6]">Ver Estados Unidos →</p>
               </div>
@@ -130,27 +129,26 @@ export default function Home() {
           </div>
 
           <div className="mt-6 rounded-3xl bg-[#14213d] p-6 text-white md:p-8">
-            <h2 className="text-2xl font-extrabold">Viajante dos dois lados</h2>
+            <h2 className="text-2xl font-extrabold">Hoje você ajuda. Amanhã você pergunta.</h2>
             <p className="mt-3 max-w-[760px] leading-relaxed text-[#dbe6f7]">
-              Não é favor de um lado e pedido do outro. Quem já mora lá orienta hoje e
-              pergunta amanhã, quando buscar a próxima terra. É assim que a sala se enche
-              de gente de verdade, por curiosidade e por companhia.
+              Já mora fora? Conte o que aprendeu. Quer ir para outro país depois?
+              Pergunte a quem já está lá.
             </p>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               <p>
-                <b>1) Olhe sem cadastro</b>
+                <b>1) Toque numa pergunta</b>
                 <br />
-                Veja destinos, perguntas e histórias antes de deixar qualquer dado.
+                Veja o que as pessoas querem saber, sem deixar dado nenhum.
               </p>
               <p>
-                <b>2) Fale com quem já foi</b>
+                <b>2) Deixe nome e contato</b>
                 <br />
-                Cadastro só na hora de conversar com uma pessoa real e conferida.
+                Só isso. A gente avisa quando houver alguém conferido para você.
               </p>
               <p>
-                <b>3) Decida acompanhado</b>
+                <b>3) Converse e decida</b>
                 <br />
-                Sem promessa inventada de visto, emprego ou moradia.
+                Sem promessa de visto, emprego ou moradia.
               </p>
             </div>
           </div>
@@ -160,12 +158,27 @@ export default function Home() {
       <section className="px-5 py-6">
         <div className="mx-auto max-w-[980px] rounded-3xl bg-white p-6 shadow-sm md:p-8">
           <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#1747a6]">
-            Pergunta de hoje · 1 minuto
+            Pergunta de hoje · {pergunta[0]}
           </p>
-          <h2 className="mt-3 text-2xl font-extrabold leading-tight">{pergunta}</h2>
-          <p className="mt-3 leading-relaxed">
-            Uma pergunta por dia. Amanhã tem outra. Volte cedo, sem spam e sem gritaria.
-          </p>
+          <h2 className="mt-3 text-2xl font-extrabold leading-tight">{pergunta[1]}</h2>
+          <p className="mt-3 leading-relaxed">Toque numa pergunta. A gente leva ela para o seu pedido.</p>
+          <div className="mt-5 flex gap-3 overflow-x-auto pb-2">
+            {perguntas.map(([dest, texto]) => (
+              <button
+                key={texto}
+                onClick={() => {
+                  setDestino(dest);
+                  setPerguntaEscolhida(texto);
+                  document.getElementById("pedido")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="min-w-[240px] rounded-2xl bg-[#eef3fc] p-4 text-left font-semibold"
+              >
+                <small className="font-extrabold uppercase text-[#1747a6]">{dest}</small>
+                <br />
+                {texto}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -237,7 +250,7 @@ export default function Home() {
                   />
                 </label>
                 <label className="block font-semibold">
-                  Para onde você quer atravessar?
+                  Para onde você quer ir?
                   <select
                     className={input}
                     value={destino}
@@ -254,7 +267,7 @@ export default function Home() {
                   disabled={!nome.trim() || !contato.trim() || loading}
                   className="w-full rounded-xl bg-[#ffc933] px-6 py-5 text-lg font-extrabold shadow-lg disabled:opacity-50"
                 >
-                  {loading ? "enviando..." : "Quero atravessar acompanhado"}
+                  {loading ? "enviando..." : "Perguntar agora"}
                 </button>
               </div>
             )}
@@ -263,7 +276,7 @@ export default function Home() {
       </section>
 
       <footer className="px-5 pb-10 text-center text-sm text-[#52627f]">
-        <b>travecia</b> · quem já foi orienta quem ainda vai
+        <b>travecia</b> · fale com quem já mora lá
       </footer>
     </main>
   );
