@@ -9,7 +9,7 @@ function CartaContent() {
   const mentor = params.get("mentor") ?? "alguém da tribo";
 
   async function handleShare() {
-    const shareText = `"${texto}"\n\n— ${mentor}, no Quem já foi.\n\n${window.location.origin}`;
+    const shareText = `"${texto}"\n\n— ${mentor}, no travecia.\n\n${window.location.origin}`;
     if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
         await navigator.share({ text: shareText });
@@ -27,9 +27,9 @@ function CartaContent() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6 py-14">
-      <div className="w-full max-w-md rise-once">
-        <div className="rounded-3xl p-8 bg-[#eef3fc] border border-[#d5ddec] text-center">
+    <main className="flex min-h-screen items-center justify-center bg-[#eef3fc] px-5 py-10 text-[#14213d]">
+      <div className="rise-once w-full max-w-[640px]">
+        <div className="rounded-3xl border border-[#d5ddec] bg-white p-6 text-center shadow-sm sm:p-8">
           <p
             className="text-2xl leading-snug mb-6"
             style={{ fontFamily: "var(--font-display)" }}
@@ -37,12 +37,12 @@ function CartaContent() {
             &ldquo;{texto}&rdquo;
           </p>
           <p className="text-sm font-semibold text-[#1747a6] mb-1">{mentor}</p>
-          <p className="text-xs text-[#43506b]">via Quem já foi.</p>
+          <p className="text-xs text-[#43506b]">via travecia, atravessar em companhia.</p>
         </div>
 
         <button
           onClick={handleShare}
-          className="w-full mt-6 bg-[#ffc933] text-ink font-semibold rounded-2xl py-3.5 text-sm hover:opacity-90 transition-opacity"
+          className="mt-6 w-full rounded-full bg-[#ffc933] px-6 py-4 text-base font-extrabold text-[#14213d] shadow hover:opacity-90"
         >
           compartilhar esse conselho
         </button>
@@ -51,7 +51,7 @@ function CartaContent() {
           href="/"
           className="block mt-4 text-center text-xs text-[#43506b] hover:text-[#14213d] transition-colors"
         >
-          voltar para o Quem já foi.
+          voltar para o travecia.
         </a>
       </div>
     </main>

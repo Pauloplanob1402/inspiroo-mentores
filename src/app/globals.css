@@ -9,8 +9,12 @@
   box-sizing: border-box;
 }
 
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { min-height: 44px; }
 body {
-  background: #ffffff;
+  background: #eef3fc;
   color: #14213d;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;

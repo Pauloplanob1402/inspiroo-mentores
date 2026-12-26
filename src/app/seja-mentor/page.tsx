@@ -60,11 +60,10 @@ export default function SejaMentor() {
 
   if (done) {
     return (
-      <main className="min-h-screen flex items-center justify-center px-6 text-center">
-        <div className="rise-once max-w-sm">
+      <main className="flex min-h-screen items-center justify-center bg-[#eef3fc] px-5 text-center text-[#14213d]">
+        <div className="rise-once w-full max-w-[640px] rounded-3xl bg-white p-6 shadow-sm sm:p-8">
           <p
-            className="text-2xl mb-4"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="mb-4 text-3xl font-extrabold"
           >
             cadastro recebido.
           </p>
@@ -80,22 +79,24 @@ export default function SejaMentor() {
 
   return (
     <main className="min-h-screen bg-[#eef3fc] text-[#14213d]">
-      <section className="bg-[#14213d] px-5 pb-24 pt-8 text-white">
-        <div className="mx-auto w-full max-w-md">
+      <section className="bg-[#14213d] px-5 pb-24 pt-6 text-white md:pt-10">
+        <div className="mx-auto w-full max-w-[980px]">
           <div className="mb-8 flex items-center justify-between gap-4">
-            <a href="/" aria-label="visto.dev.br, página inicial">
-              <img src="/logo-visto.svg" alt="visto.dev.br" className="w-[170px] max-w-[55vw] rounded-xl bg-white px-3 py-2" />
-            </a>
+            <a href="/" aria-label="travecia, página inicial" className="text-2xl font-extrabold tracking-tight">travecia <span className="font-bold text-[#b9c6e2]">· atravessar em companhia</span></a>
             <a href="/" className="shrink-0 rounded-full border border-white/40 px-4 py-2 text-sm font-bold">← voltar</a>
           </div>
           <p className="mb-3 inline-block rounded-full bg-[#ffc933] px-3 py-1 text-xs font-black uppercase tracking-wide text-[#14213d]">quem já foi orienta quem ainda vai</p>
-          <h1 className="text-4xl font-black leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="max-w-[860px] text-[clamp(2.2rem,8vw,4.2rem)] font-extrabold leading-[1.02]">
             Você já foi.<br />Agora guia quem ainda vai.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-white/85">
+          <p className="mt-4 max-w-[740px] text-lg leading-relaxed text-white/85 md:text-xl">
             Conta em 1 minuto onde você está, o que faz hoje e o que queria que tivessem te contado antes de ir. Sua experiência pode encurtar o caminho de outro brasileiro.
           </p>
+          <p className="mt-3 max-w-[740px] text-lg font-bold leading-relaxed text-white md:text-xl">
+            Mora em Portugal? Você será remunerado pelas conversas quando a cobrança abrir, e quem orienta fica com a maior parte. Entrar agora não custa nada.
+          </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+            <span className="rounded-full bg-white/10 px-3 py-2">✓ remunerado pelas conversas</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ cadastro leve</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ sem documento</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ nada publica sem conferência</span>
@@ -103,8 +104,8 @@ export default function SejaMentor() {
         </div>
       </section>
 
-      <section className="px-4 pb-12">
-        <div className="-mt-16 mx-auto w-full max-w-md rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(20,33,61,0.18)] sm:p-7">
+      <section className="px-5 pb-12">
+        <div className="-mt-16 mx-auto w-full max-w-[720px] rounded-3xl bg-white p-5 shadow-sm sm:p-8">
           <p className="text-xl font-black">Conta como foi para você</p>
           <p className="mb-6 mt-1 text-sm leading-relaxed text-[#43506b]">Poucos campos, do seu jeito. A gente confere com carinho antes de publicar.</p>
 
