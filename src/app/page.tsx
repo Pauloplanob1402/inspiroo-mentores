@@ -97,6 +97,11 @@ export default function Home() {
             </a>
             .
           </p>
+          <p className="mt-3 max-w-[740px] font-bold leading-relaxed">
+            Mora em Portugal? Você será remunerado pelas conversas quando a
+            cobrança abrir, e quem orienta fica com a maior parte. Entrar agora
+            não custa nada.
+          </p>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <a href="/destino/portugal" className="overflow-hidden rounded-3xl bg-white shadow-sm">

@@ -92,7 +92,11 @@ export default function SejaMentor() {
           <p className="mt-4 max-w-[740px] text-lg leading-relaxed text-white/85 md:text-xl">
             Conta em 1 minuto onde você está, o que faz hoje e o que queria que tivessem te contado antes de ir. Sua experiência pode encurtar o caminho de outro brasileiro.
           </p>
+          <p className="mt-3 max-w-[740px] text-lg font-bold leading-relaxed text-white md:text-xl">
+            Mora em Portugal? Você será remunerado pelas conversas quando a cobrança abrir, e quem orienta fica com a maior parte. Entrar agora não custa nada.
+          </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+            <span className="rounded-full bg-white/10 px-3 py-2">✓ remunerado pelas conversas</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ cadastro leve</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ sem documento</span>
             <span className="rounded-full bg-white/10 px-3 py-2">✓ nada publica sem conferência</span>
