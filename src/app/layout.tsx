@@ -19,7 +19,7 @@ const body = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "visto.dev.br — quem já foi orienta quem ainda vai",
+  title: "travecia — atravessar em companhia",
   description: "Sua vida lá fora, contada por quem já vive lá. Fale com um brasileiro real antes de embarcar.",
   icons: { icon: "/icon-visto.svg" },
 };
